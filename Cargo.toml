@@ -1,0 +1,22 @@
+[package]
+name = "fastererq-dump"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance SRA-to-FASTQ/FASTA dumper with parallel gzip/BGZF output and zero uncompressed temp FASTQ files"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crossbeam-channel = "0.5"
+fg-sra-vdb = { version = "0.2.1", features = ["vendored", "zlib-ng"] }
+itoa = "1"
+libdeflater = "1.27"
+tempfile = "3"
+
+[dev-dependencies]
+flate2 = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3

@@ -1,0 +1,6 @@
+/target
+Cargo.lock
+*.fastq
+*.fastq.gz
+*.fasta
+*.fasta.gz
